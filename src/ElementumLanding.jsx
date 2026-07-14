@@ -1,4 +1,5 @@
 import React from "react";
+import gerbilFontUrl from "./fonts/gerbil.otf";
 
 /**
  * Elementum — landing page recreation
@@ -9,10 +10,9 @@ import React from "react";
 const FONT_LINK_ID = "elementum-fonts";
 const FONT_FACE_ID = "elementum-gerbil-fontface";
 
-// "Gerbil" (by Yukita Creative) is not on Google Fonts — it has to be
-// self-hosted. Drop your licensed Gerbil.otf/.woff2 files into /public/fonts
-// and this @font-face block will pick them up. Until those files exist,
-// the browser silently falls back to the next font in the stack below.
+// "Gerbil" (by Yukita Creative) is not on Google Fonts, so it's self-hosted
+// from src/fonts/gerbil.otf. Vite bundles that file and gives us back a URL
+// (gerbilFontUrl) that we drop straight into the @font-face rule below.
 function useFonts() {
   React.useEffect(() => {
     if (!document.getElementById(FONT_LINK_ID)) {
@@ -29,17 +29,8 @@ function useFonts() {
       style.textContent = `
         @font-face {
           font-family: 'Gerbil';
-          src: url('/fonts/Gerbil-Regular.woff2') format('woff2'),
-               url('/fonts/Gerbil-Regular.otf') format('opentype');
-          font-weight: 400;
-          font-style: normal;
-          font-display: swap;
-        }
-        @font-face {
-          font-family: 'Gerbil';
-          src: url('/fonts/Gerbil-Bold.woff2') format('woff2'),
-               url('/fonts/Gerbil-Bold.otf') format('opentype');
-          font-weight: 700;
+          src: url('${gerbilFontUrl}') format('opentype');
+          font-weight: 400 700;
           font-style: normal;
           font-display: swap;
         }
